@@ -15,7 +15,7 @@ enum { SIDH = 0, SIDL, EID8, EID0, DLC, DATA, };
 static void
 prep_id(uint8_t *buf, const mcp2515_can_id id)
 {
-	if ((id & MCP2515_CANID_EFF_FLAG) != 0) {
+	if ((id & MCP2515_CAN_EFF_FLAG) != 0) {
 		buf[EID0] = id;
 		buf[EID8] = id >> 8;
 		buf[SIDL] = ((id >> 16) & MCP2515_TXBnSIDL_EID_MSK) |
@@ -41,7 +41,7 @@ parse_id(const uint8_t *buf)
 		id |= ((buf[SIDL] & MCP2515_RXBnSIDL_EID_MSK) << 16) |
 			((buf[SIDL] >> 5) << 18);
 		id |= buf[SIDH] << 21;
-		id |= MCP2515_CANID_EFF_FLAG;
+		id |= MCP2515_CAN_EFF_FLAG;
 	} else {
 		id = buf[SIDL] >> 5;
 		id |= buf[SIDH] << 3;
@@ -66,7 +66,7 @@ can_frame_unpack(const struct mcp2515_can_frame *cf, uint8_t *buf)
 
 	prep_id(buf, cf->id);
 
-	is_rtr = (cf->id & MCP2515_CANID_RTR_FLAG) != 0;
+	is_rtr = (cf->id & MCP2515_CAN_RTR_FLAG) != 0;
 	buf[DLC] = is_rtr ? (cf->dlc | MCP2515_TXBnDLC_RTR_BIT) : cf->dlc;
 
 	if (is_rtr)
@@ -87,7 +87,7 @@ can_frame_pack(const uint8_t *buf, struct mcp2515_can_frame *cf)
 	cf->dlc = buf[DLC] & 0x0F;
 
 	if ((buf[DLC] & MCP2515_RXBnDLC_RTR_BIT) != 0)
-		cf->id |= MCP2515_CANID_RTR_FLAG;
+		cf->id |= MCP2515_CAN_RTR_FLAG;
 	else
 		for (i = 0; i < cf->dlc; i++)
 			cf->data[i] = buf[DATA + i];
