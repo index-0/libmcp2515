@@ -1,7 +1,6 @@
 /* See LICENSE file for copyright and license details. */
 
-#include <fe310/plic.h>
-#include <fe310/spi.h>
+#include <fe310/periph/spi.h>
 
 #include "mcp2515/err.h"
 #include "mcp2515/spi.h"
@@ -27,7 +26,7 @@ mcp2515_spi_write_buf(u8 addr, const u8 *buf, u8 n)
 	spi_cs_lo(mcp2515_spi, mcp2515_cs);
 	spi_xfer(mcp2515_spi, MCP2515_CMD_WRITE);
 	spi_xfer(mcp2515_spi, addr);
-	spi_xfers(mcp2515_spi, buf, NULL, n);
+	spi_xferb(mcp2515_spi, buf, NULL, n);
 	spi_cs_hi(mcp2515_spi, mcp2515_cs);
 	return MCP2515_OK;
 }
@@ -49,7 +48,7 @@ mcp2515_spi_read_buf(u8 addr, u8 *buf, u8 n)
 	spi_cs_lo(mcp2515_spi, mcp2515_cs);
 	spi_xfer(mcp2515_spi, MCP2515_CMD_READ);
 	spi_xfer(mcp2515_spi, addr);
-	spi_xfers(mcp2515_spi, NULL, buf, n);
+	spi_xferb(mcp2515_spi, NULL, buf, n);
 	spi_cs_hi(mcp2515_spi, mcp2515_cs);
 	return MCP2515_OK;
 }
@@ -71,7 +70,7 @@ mcp2515_spi_load_tx_buf(u8 inst, const u8 *buf, u8 n)
 {
 	spi_cs_lo(mcp2515_spi, mcp2515_cs);
 	spi_xfer(mcp2515_spi, inst);
-	spi_xfers(mcp2515_spi, buf, NULL, n);
+	spi_xferb(mcp2515_spi, buf, NULL, n);
 	spi_cs_hi(mcp2515_spi, mcp2515_cs);
 	return MCP2515_OK;
 }
@@ -90,7 +89,7 @@ mcp2515_spi_read_rx_buf(u8 inst, u8 *buf, u8 n)
 {
 	spi_cs_lo(mcp2515_spi, mcp2515_cs);
 	spi_xfer(mcp2515_spi, inst);
-	spi_xfers(mcp2515_spi, NULL, buf, n);
+	spi_xferb(mcp2515_spi, NULL, buf, n);
 	spi_cs_hi(mcp2515_spi, mcp2515_cs);
 	return MCP2515_OK;
 }
