@@ -99,7 +99,7 @@ is_txb_avail(enum mcp2515_txb txb)
 	uint8_t status;
 
 	if (mcp2515_spi_status(&status) == MCP2515_OK)
-		if (((status & (1 << (2 * txb + 3))) == 0))
+		if (((status & (1 << (2 * txb + 2))) == 0))
 			return true;
 
 	return false;
