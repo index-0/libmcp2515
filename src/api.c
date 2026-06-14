@@ -218,7 +218,8 @@ mcp2515_tx(enum mcp2515_txb txb, const struct mcp2515_can_frame *cf)
 	can_frame_unpack(cf, buf);
 
 	TRY(mcp2515_spi_load_tx_buf(
-		MCP2515_CMD_LOAD_TX_BUF_TXBnSIDH(txb), buf, DATA + cf->dlc));
+		MCP2515_CMD_LOAD_TX_BUF_TXBnSIDH(txb), buf,
+		(cf->id & MCP2515_CAN_RTR_FLAG) ? DATA : DATA + cf->dlc));
 
 	return mcp2515_spi_rts(1 << txb);
 }
