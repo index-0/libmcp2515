@@ -52,7 +52,7 @@ typedef uint32_t mcp2515_can_id;
 struct mcp2515_can_frame {
 	mcp2515_can_id id;
 	uint8_t dlc;
-	uint8_t data[8] __attribute__((aligned(8)));
+	uint8_t data[8];
 };
 
 int mcp2515_reset(void);
