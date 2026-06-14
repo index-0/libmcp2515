@@ -84,7 +84,7 @@ can_frame_pack(const uint8_t *buf, struct mcp2515_can_frame *cf)
 	*cf = (struct mcp2515_can_frame){0};
 
 	cf->id = parse_id(buf);
-	cf->dlc = buf[DLC] & 0x0F;
+	cf->dlc = buf[DLC] & MCP2515_RXBnDLC_DLC_MSK;
 
 	if ((buf[DLC] & MCP2515_RXBnDLC_RTR_BIT) != 0)
 		cf->id |= MCP2515_CAN_RTR_FLAG;
