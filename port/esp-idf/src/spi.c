@@ -11,8 +11,15 @@
 
 extern spi_device_handle_t mcp2515_spi_handle;
 
-static SemaphoreHandle_t spi_mutex = NULL;
+static SemaphoreHandle_t spi_mutex;
 static const char *TAG = "mcp2515_spi";
+
+__attribute__((constructor))
+static void mcp2515_spi_mutex_init(void)
+{
+	spi_mutex = xSemaphoreCreateMutex();
+	configASSERT(spi_mutex != NULL);
+}
 
 static int
 spi_xfer(const uint8_t *tx, uint8_t *rx, size_t n)
@@ -21,11 +28,6 @@ spi_xfer(const uint8_t *tx, uint8_t *rx, size_t n)
 		.length = n * 8,
 		.flags  = 0,
 	};
-
-	if (spi_mutex == NULL) {
-		spi_mutex = xSemaphoreCreateMutex();
-		assert(spi_mutex != NULL);
-	}
 
 	if (!xSemaphoreTake(spi_mutex, portMAX_DELAY))
 		return MCP2515_EIO;
